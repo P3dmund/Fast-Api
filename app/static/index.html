@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FastAPI Item Inventory</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 1200px; margin: 0 auto; padding: 20px; }
+        .container { display: flex; gap: 20px; }
+        .api-docs { flex: 2; }
+        .frontend { flex: 1; border: 1px solid #ddd; padding: 20px; border-radius: 5px; }
+        form { display: flex; flex-direction: column; gap: 10px; }
+        input, textarea, button { padding: 8px; }
+        button { cursor: pointer; background: #4CAF50; color: white; border: none; }
+        .item-list { margin-top: 20px; }
+        .item { border: 1px solid #ddd; padding: 10px; margin-bottom: 10px; border-radius: 5px; }
+    </style>
+</head>
+<body>
+<h1>Item Inventory System</h1>
+<div class="container">
+    <div class="api-docs">
+        <h2>API Documentation</h2>
+        <p>Interactive API documentation is available at <a href="/docs">/docs</a> or <a href="/redoc">/redoc</a></p>
+        <iframe src="/docs" style="width: 100%; height: 600px; border: 1px solid #ddd;"></iframe>
+    </div>
+    <div class="frontend">
+        <h2>Item Inventory Frontend</h2>
+        <form id="itemForm">
+            <input type="text" id="name" placeholder="Item name" required>
+            <textarea id="description" placeholder="Description"></textarea>
+            <input type="number" id="price" placeholder="Price" step="0.01">
+            <input type="number" id="quantity" placeholder="Quantity">
+            <button type="submit">Create Item</button>
+        </form>
+        <div class="item-list" id="itemList"></div>
+    </div>
+</div>
+<script src="/static/script.js"></script>
+</body>
+</html>
